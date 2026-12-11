@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faxriyor Polvonnazirov — Student, developer, digital creator</title>
+<meta name="claude:search" content="Dark, minimal personal portfolio for Faxriyor Polvonnazirov, a student and aspiring developer. Sections: home, about, projects (Secretary Bot, Elsewhere, Kino Platform), skills and contact. Black background with lime green accents, like a modern developer portfolio.">
+<meta name="description" content="Faxriyor Polvonnazirov is a student and aspiring developer working with web, Python, AI and Telegram bots. See projects, skills and how to get in touch.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Faxriyor Polvonnazirov — Portfolio">
+<meta property="og:description" content="Curiosity. Creativity. Technology. Projects and skills of a student developer and digital creator.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{
+  --bg:#0a0a0b;--bg2:#121214;--line:#26262a;--text:#ededea;--muted:#9a9a9f;--lime:#c6ff3d;--lime-d:#1d2608;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="dark"]{color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lime);color:#000;padding:.6rem 1rem;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.28;mask-image:radial-gradient(ellipse at 50% 20%,#000 0,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 0,transparent 70%)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.16;background:var(--lime);animation:drift 22s ease-in-out infinite alternate}
+.o1{width:38vmax;height:38vmax;top:-14vmax;right:-10vmax}
+.o2{width:26vmax;height:26vmax;bottom:-10vmax;left:-8vmax;opacity:.08;animation-duration:30s}
+@keyframes drift{to{transform:translate3d(-6vmax,5vmax,0) scale(1.15)}}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+.loader.done{opacity:0;visibility:hidden}
+.loader span{font:italic 2.4rem var(--serif);display:flex;align-items:center;gap:.6rem}
+.loader i{width:.7rem;height:.7rem;border-radius:50%;background:var(--lime);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.4);opacity:.4}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,10,11,.7);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between}
+.logo{font:italic 1.6rem var(--serif);text-decoration:none;letter-spacing:.01em}
+.logo b{color:var(--lime);font-style:normal}
+nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:.5rem .9rem;border-radius:99px;text-decoration:none;color:var(--muted);font-size:.95rem;transition:color .2s,background .2s}
+nav a:hover,nav a.on{color:var(--text);background:rgba(255,255,255,.06)}
+nav a.on{color:var(--lime)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:.5rem 1rem;font:inherit;cursor:pointer}
+@media(max-width:760px){
+  .menu{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none;padding:.5rem 1.25rem 1rem}
+  nav.open{display:block}
+  nav ul{flex-direction:column}
+  nav a{padding:.9rem .5rem;font-size:1.1rem}
+}
+
+/* sections */
+section{padding:clamp(4.5rem,10vw,8rem) 0}
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:7rem}
+.hi{color:var(--muted);margin:0 0 1.5rem;display:flex;align-items:center;gap:.7rem}
+.hi::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 var(--lime);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-weight:500;font-size:clamp(2.9rem,11.5vw,8.6rem);line-height:.95;letter-spacing:-.045em;margin:0}
+h1 span{display:block}
+h1 .l3{font:italic 400 1em/.95 var(--serif);letter-spacing:-.02em;color:var(--lime)}
+.lead{max-width:34rem;color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.25rem);margin:2rem 0 2.2rem}
+.lead strong{color:var(--text);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:99px;text-decoration:none;font-weight:500;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s,color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--lime)}
+.btn.p{background:var(--lime);color:#0a0a0b;border-color:var(--lime)}
+.btn.p:hover{background:#d8ff74}
+.scroll{position:absolute;bottom:1.8rem;left:50%;color:var(--muted);font-size:.85rem;text-decoration:none}
+@media(max-width:760px){.scroll{display:none}}
+h2{font-weight:500;font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 .6rem}
+h2 em{font:italic 400 1em var(--serif);color:var(--lime)}
+.kick{color:var(--muted);margin:0 0 2.8rem;max-width:36rem}
+
+/* about */
+.grid2{display:grid;gap:3rem;grid-template-columns:1fr}
+@media(min-width:900px){.grid2{grid-template-columns:1.1fr .9fr;gap:5rem}}
+.about p{margin:0 0 1.2rem;color:#c9c9c6}
+.pull{font:italic 1.9rem/1.25 var(--serif);color:var(--text);border-left:2px solid var(--lime);padding-left:1.2rem;margin:0 0 2rem}
+.panel{background:linear-gradient(160deg,var(--bg2),transparent);border:1px solid var(--line);border-radius:22px;padding:1.6rem}
+.panel h3{margin:0 0 1rem;font-size:1.05rem;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0 0 2rem}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:.35rem .9rem;font-size:.92rem;color:#d4d4d0;transition:border-color .2s,color .2s}
+.tags li:hover{border-color:var(--lime);color:var(--lime)}
+.goals{margin:0;padding-left:1.1rem;color:#c9c9c6}
+.goals li{margin-bottom:.5rem}
+.goals li::marker{color:var(--lime)}
+
+/* projects */
+.projects{display:grid;gap:1.25rem}
+.card{--mx:50%;--my:50%;position:relative;display:grid;gap:1.5rem;border:1px solid var(--line);border-radius:26px;background:var(--bg2);padding:clamp(1.4rem,3vw,2.2rem);overflow:hidden;transition:border-color .3s,transform .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(198,255,61,.12),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:#3a4a14}
+.card:hover::before{opacity:1}
+@media(min-width:860px){.card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}}
+.viz{aspect-ratio:16/10;border-radius:16px;border:1px solid var(--line);background:#0c0c0e;display:grid;place-items:center;position:relative;overflow:hidden}
+.viz svg{width:78%;height:auto}
+.card h3{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:500;letter-spacing:-.03em;margin:0 0 .3rem}
+.status{display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;color:var(--lime);background:var(--lime-d);border-radius:99px;padding:.2rem .8rem;margin-bottom:1rem}
+.status::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:currentColor}
+.card p{color:#c1c1be;margin:0 0 1.1rem}
+.card .tags{margin-bottom:1.2rem}
+.tags.s li{font-size:.84rem;padding:.2rem .7rem}
+.link{color:var(--text);text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:5px}
+.link[aria-disabled="true"]{color:var(--muted);text-decoration:none;cursor:default}
+
+/* skills */
+.skills{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.skill{border:1px solid var(--line);border-radius:20px;padding:1.3rem 1.4rem;background:var(--bg2)}
+.skill h3{margin:0 0 .3rem;font-size:1.15rem;font-weight:500}
+.skill p{margin:0 0 1rem;color:var(--muted);font-size:.95rem}
+.meter{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--lime);border-radius:4px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.in .meter i{width:var(--w)}
+.note{color:var(--muted);font-size:.9rem;margin-top:1.5rem}
+
+/* contact */
+.contact{text-align:left}
+.big{font-size:clamp(2.4rem,9vw,6.5rem);font-weight:500;letter-spacing:-.045em;line-height:.98;margin:0 0 2.5rem}
+.big em{font:italic 400 1em var(--serif);color:var(--lime)}
+.links{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));list-style:none;margin:0;padding:0}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:1rem;border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.3rem;text-decoration:none;background:var(--bg2);transition:border-color .2s,transform .2s}
+.links a:hover{border-color:var(--lime);transform:translateY(-2px)}
+.links a[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.links small{display:block;color:var(--muted);font-size:.82rem}
+.links b{font-weight:500}
+footer{border-top:1px solid var(--line);padding:1.6rem 0 2rem;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* reveal: only hidden when JS is active */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--lime);border-radius:50%;pointer-events:none;z-index:300;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
+.cur.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(198,255,61,.12)}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+  .cur,.loader{display:none}
+  .meter i{width:var(--w)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" id="loader" aria-hidden="true"><span><i></i>Faxriyor</span></div>
+<div class="bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+
+<header id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Faxriyor, back to top">Faxriyor<b>.</b></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="home">
+    <div class="wrap">
+      <p class="hi">Faxriyor Polvonnazirov</p>
+      <h1><span>Curious.</span><span>Creative.</span><span class="l3">Technical.</span></h1>
+      <p class="lead">I’m a <strong>student and aspiring developer</strong> learning to build for the web, with Python, AI and Telegram bots, and to design things people enjoy using.</p>
+      <div class="cta">
+        <a class="btn p" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="h-about">
+    <div class="wrap grid2">
+      <div class="rv">
+        <h2 id="h-about">About <em>me</em></h2>
+        <p class="kick">Where I am right now, and where I’m heading.</p>
+        <blockquote class="pull">Learn in public, build small things, make each one better than the last.</blockquote>
+        <p>I’m Faxriyor, a student who likes turning ideas into working things. I’m learning web development and Python, experimenting with AI tools, and building on Telegram, where I also write.</p>
+        <p>I care about the details people feel but rarely name: spacing, clarity, how fast something loads. That’s why I mix code with design and content creation instead of choosing only one.</p>
+      </div>
+      <div class="panel rv">
+        <h3>Interests</h3>
+        <ul class="tags">
+          <li>Web development</li><li>Python</li><li>Artificial Intelligence</li><li>Telegram bots</li><li>UI/UX design</li><li>Digital products</li><li>Content creation</li><li>Creative tech</li>
+        </ul>
+        <h3>Goals</h3>
+        <ul class="goals">
+          <li>Build a strong personal brand around what I make.</li>
+          <li>Ship more complete projects and share what I learn.</li>
+          <li>Grow from student projects toward real digital products.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="h-proj">
+    <div class="wrap">
+      <div class="rv">
+        <h2 id="h-proj">Selected <em>projects</em></h2>
+        <p class="kick">Three things I’m working on. Statuses are kept honest.</p>
+      </div>
+      <div class="projects">
+
+        <article class="card rv">
+          <div class="viz" aria-hidden="true">
+            <svg viewBox="0 0 220 120" fill="none" stroke="#c6ff3d" stroke-width="1.5"><rect x="14" y="14" width="192" height="92" rx="12" stroke="#2b2b30"/><rect x="30" y="32" width="100" height="18" rx="9"/><rect x="90" y="60" width="100" height="18" rx="9" fill="#c6ff3d" fill-opacity=".15"/><circle cx="40" cy="91" r="4" fill="#c6ff3d"/><circle cx="54" cy="91" r="4" stroke="#555"/><circle cx="68" cy="91" r="4" stroke="#555"/></svg>
+          </div>
+          <div>
+            <h3>Secretary Bot</h3>
+            <span class="status">In development</span>
+            <p>A Telegram automation project that handles routine tasks inside a chat, so everyday organising takes fewer steps.</p>
+            <ul class="tags s"><li>Python</li><li>Telegram Bot API</li></ul>
+            <a class="link" data-link="secretaryBot" href="#projects">View project</a>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <div class="viz" aria-hidden="true">
+            <svg viewBox="0 0 220 120" fill="none" stroke="#c6ff3d" stroke-width="1.5"><rect x="14" y="14" width="192" height="92" rx="12" stroke="#2b2b30"/><path d="M34 40h90M34 56h140M34 72h110M34 88h60" stroke-linecap="round"/><circle cx="176" cy="38" r="8" fill="#c6ff3d" fill-opacity=".2"/></svg>
+          </div>
+          <div>
+            <h3>Elsewhere</h3>
+            <span class="status">Ongoing</span>
+            <p>My personal Telegram blog, a place for thoughts, notes and things I find worth sharing.</p>
+            <ul class="tags s"><li>Telegram</li><li>Writing</li></ul>
+            <a class="link" data-link="elsewhere" href="#projects">Read the blog</a>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <div class="viz" aria-hidden="true">
+            <svg viewBox="0 0 220 120" fill="none" stroke="#c6ff3d" stroke-width="1.5"><rect x="14" y="14" width="192" height="92" rx="12" stroke="#2b2b30"/><rect x="30" y="30" width="38" height="60" rx="6"/><rect x="78" y="30" width="38" height="60" rx="6" fill="#c6ff3d" fill-opacity=".15"/><rect x="126" y="30" width="38" height="60" rx="6"/><path d="M178 60l12-8v16z" fill="#c6ff3d"/></svg>
+          </div>
+          <div>
+            <h3>Kino Platform</h3>
+            <span class="status">Concept</span>
+            <p>An idea for discovering movies with Telegram integration. Currently at the concept stage, with no public release yet.</p>
+            <ul class="tags s"><li>Telegram</li><li>Web (planned)</li></ul>
+            <a class="link" data-link="kino" href="#projects">Link coming soon</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <div class="wrap">
+      <div class="rv">
+        <h2 id="h-skills">What I’m <em>learning</em></h2>
+        <p class="kick">These are my current learning areas, not a list of finished expertise.</p>
+      </div>
+      <div class="skills rv" id="skillGrid">
+        <div class="skill"><h3>HTML &amp; CSS</h3><p>Semantic markup, responsive layouts.</p><div class="meter" role="img" aria-label="Learning, early progress"><i style="--w:55%"></i></div></div>
+        <div class="skill"><h3>JavaScript</h3><p>Interactivity and the fundamentals.</p><div class="meter" role="img" aria-label="Learning, early progress"><i style="--w:35%"></i></div></div>
+        <div class="skill"><h3>Python</h3><p>Scripts, automation and bots.</p><div class="meter" role="img" aria-label="Learning, building projects"><i style="--w:50%"></i></div></div>
+        <div class="skill"><h3>Telegram Bot Development</h3><p>Commands, flows and automations.</p><div class="meter" role="img" aria-label="Learning, building projects"><i style="--w:50%"></i></div></div>
+        <div class="skill"><h3>AI Tools</h3><p>Using AI to learn, build and create faster.</p><div class="meter" role="img" aria-label="Exploring"><i style="--w:45%"></i></div></div>
+        <div class="skill"><h3>UI/UX</h3><p>Layout, type, and designing for people.</p><div class="meter" role="img" aria-label="Exploring"><i style="--w:40%"></i></div></div>
+        <div class="skill"><h3>Content Creation</h3><p>Writing and sharing ideas online.</p><div class="meter" role="img" aria-label="Practising"><i style="--w:55%"></i></div></div>
+      </div>
+      <p class="note">Bars show how far into learning I feel, not a professional rating.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 class="big rv" id="h-contact">Have an idea?<br><em>Let’s talk.</em></h2>
+      <ul class="links rv">
+        <li><a data-link="telegram" href="#contact"><span><small>Telegram</small><b data-label>Message me</b></span><span aria-hidden="true">↗</span></a></li>
+        <li><a data-link="github" href="#contact"><span><small>GitHub</small><b data-label>See my code</b></span><span aria-hidden="true">↗</span></a></li>
+        <li><a data-link="instagram" href="#contact"><span><small>Instagram</small><b data-label>Follow along</b></span><span aria-hidden="true">↗</span></a></li>
+        <li><a data-link="email" href="#contact"><span><small>Email</small><b data-label>Write to me</b></span><span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr">2026</span> Faxriyor Polvonnazirov</span><a href="#home">Back to top</a></div>
+</footer>
+
+<script>
+/* ===== CONFIG: paste real links here. Empty ones show as "coming soon". =====
+   telegram:  "https://t.me/yourname"
+   github:    "https://github.com/yourname"
+   instagram: "https://instagram.com/yourname"
+   email:     "you@example.com"  (mailto: is added automatically) */
+const CONFIG={
+  telegram:"",github:"",instagram:"",email:"",
+  secretaryBot:"",elsewhere:"",kino:""
+};
+
+document.documentElement.classList.add("js");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* links from CONFIG */
+document.querySelectorAll("[data-link]").forEach(a=>{
+  const v=(CONFIG[a.dataset.link]||"").trim();
+  const label=a.querySelector("[data-label]")||a;
+  if(v){
+    a.href=a.dataset.link==="email"&&!v.startsWith("mailto:")?"mailto:"+v:v;
+    if(/^https?:/.test(a.href)){a.target="_blank";a.rel="noopener noreferrer"}
+    a.removeAttribute("aria-disabled");
+  }else{
+    a.removeAttribute("href");a.setAttribute("aria-disabled","true");
+    if(a.classList.contains("link"))a.textContent="Link coming soon";
+    else label.textContent="Coming soon";
+  }
+});
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* loader */
+const loader=document.getElementById("loader");
+const hide=()=>loader.classList.add("done");
+addEventListener("load",()=>setTimeout(hide,reduce?0:700));
+setTimeout(hide,2500);
+
+/* header + menu */
+const header=document.getElementById("top"),nav=document.getElementById("nav"),menu=document.getElementById("menu");
+addEventListener("scroll",()=>header.classList.toggle("scrolled",scrollY>10),{passive:true});
+menu.addEventListener("click",()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
+nav.addEventListener("click",e=>{if(e.target.closest("a")){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* active nav */
+const links=[...nav.querySelectorAll("a")];
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));
+}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section[id]").forEach(s=>so.observe(s));
+
+/* project card spotlight */
+document.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{
+  const r=c.getBoundingClientRect();
+  c.style.setProperty("--mx",(e.clientX-r.left)+"px");
+  c.style.setProperty("--my",(e.clientY-r.top)+"px");
+}));
+
+/* custom cursor (fine pointers only) */
+if(!reduce&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const cur=document.getElementById("cur");let x=0,y=0,tx=0,ty=0;
+  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;cur.style.opacity=1});
+  document.addEventListener("pointerleave",()=>cur.style.opacity=0);
+  (function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;cur.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)})();
+  document.querySelectorAll("a,button,.card").forEach(el=>{
+    el.addEventListener("pointerenter",()=>cur.classList.add("big"));
+    el.addEventListener("pointerleave",()=>cur.classList.remove("big"));
+  });
+}
+</script>
+</body>
+</html>
